@@ -1,55 +1,57 @@
 import { Header } from '../components/header.js';
-import { Footer } from '../components/footer.js';
+import { authUtils } from '../utils/auth.js';
 
 export default function Profile() {
+  const user = authUtils.getCurrentUser();
+  const referralLink = `${window.location.origin}${window.location.pathname}#/register?ref=${user ? user.refCode : ''}`;
+
   return `
-        ${Header()}
+
+    ${Header()}
+
+    <main class="profile-page" role="main">
+      <section class="profile-content container" data-layout="two-columns">
         
-        <main class="profile-page">
-            <div class="container">
-                <div class="profile-header">
-                    <h1>Bem-vindo, <span id="user-name">Pedro</span>!</h1>
-                    <div class="level-badge gold">
-                        <span class="level-name">Gold</span>
-                        <span class="level-points">1.200 Pentos</span>
-                    </div>
-                </div>
-                
-                <div class="progress-section">
-                    <p>Indique mais <strong>6</strong> amigos para aumentar seu nível</p>
-                    <div class="progress-bar">
-                        <div class="progress-fill" style="width: 50%"></div>
-                    </div>
-                </div>
-                
-                <div class="stats-card">
-                    <h3>Você indicou <span class="highlight">3</span> amigos.</h3>
-                </div>
-                
-                <div class="referral-section">
-                    <h2>Indique seus amigos e ganhe pontos</h2>
-                    <p>Copie o link de indicação, envie para seus amigos e acumule pontos de indicação.</p>
-                    
-                    <div class="referral-link-container">
-                        <input 
-                            type="text" 
-                            id="referral-link" 
-                            readonly 
-                            value="https://vortex.com/register?ref=ABCD1234"
-                            class="referral-input"
-                        >
-                        <button id="copy-btn" class="btn-primary">
-                            <span>Copiar</span>
-                        </button>
-                    </div>
-                    
-                    <div id="copy-feedback" class="copy-feedback hidden">
-                        Link copiado com sucesso!
-                    </div>
-                </div>
+        <div class="col-left">
+          <div class="welcome">
+            <img src="/icon.png"  class="avatar" />
+            <span><span class="welcome-highlight">Bem-vindo,</span> <strong>${user ? user.name : 'Usuário'}</strong>!</span>
+          </div>
+
+          <article class="tier-card points-only" aria-label="Pontos do usuário">
+            <div class="points-block">
+              <span class="points-label">Pontos</span>
+              <span class="points-value">${user ? user.points || 0 : 0}</span>
             </div>
-        </main>
-        
-        ${Footer()}
-    `;
+          </article>
+
+          <div class="profile-side-content">
+            <span class="profile-title">Indique seus amigos </span><span class="text-highlight">e ganhe pontos</span>
+            <span class="profile-subtitle">Copie o link de indicação, envie para seus amigos e acumule pontos de indicação.</span>
+            <button id="logout-btn" class="btn-logout" type="button">Sair</button>
+          </div>
+        </div>
+
+        <div class="col-right">
+          <img src="/profileImage.png" alt="Ilustração" class="ill" />
+
+          <div class="copy-box">
+            <input
+              id="referral-link"
+              type="text"
+              readonly
+              value="${referralLink}"
+              aria-label="Link de indicação"
+            />
+            <button id="copy-btn" type="button">Copiar</button>
+          </div>
+
+          <div id="copy-feedback" class="copy-feedback" role="status" aria-live="polite" hidden>
+            ✅ Link copiado!
+          </div>
+        </div>
+
+      </section>
+    </main>
+  `;
 }
