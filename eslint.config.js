@@ -2,6 +2,7 @@ import js from "@eslint/js";
 import globals from "globals";
 import prettier from "eslint-config-prettier";
 
+// ESlint configuration for a project using JavaScript (ES6+), Jest, and Prettier
 export default [
   {
     files: ["**/*.js"],
@@ -17,14 +18,6 @@ export default [
       ...js.configs.recommended.rules,
       "no-unused-vars": "warn",
       "no-console": "warn",
-    },
-  },
-  {
-    files: ["**/*.test.js"],
-    languageOptions: {
-      globals: {
-        ...globals.jest,
-      },
     },
   },
   prettier,
