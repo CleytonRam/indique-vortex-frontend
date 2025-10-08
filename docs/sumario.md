@@ -1,8 +1,8 @@
 ---
-title: "Sumário de Documentação"
-owner: "docs-owners"
-status: "active"
-last_review: "2025-10-03"
+title: 'Sumário de Documentação'
+owner: 'docs-owners'
+status: 'active'
+last_review: '2025-10-03'
 tags: [toc, docs]
 ---
 

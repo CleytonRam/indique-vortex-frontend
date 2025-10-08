@@ -1,22 +1,22 @@
-import { defineConfig } from "vite";
+import { defineConfig } from 'vite';
 
 export default defineConfig({
-  root: "./app",
-  publicDir: "./public",
+  root: './app',
+  publicDir: './public',
   build: {
-    outDir: "../dist",
-    assetsDir: "assets",
-    emptyOutDir: true,
+    outDir: '../dist',
+    assetsDir: 'assets',
+    emptyOutDir: true
   },
   server: {
     port: 3000,
-    open: true,
+    open: true
   },
   css: {
     preprocessorOptions: {
       scss: {
-        api: "modern",
-      },
-    },
-  },
+        api: 'modern'
+      }
+    }
+  }
 });

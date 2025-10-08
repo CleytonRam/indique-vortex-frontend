@@ -1,24 +1,25 @@
-import js from "@eslint/js";
-import globals from "globals";
-import prettier from "eslint-config-prettier";
+import js from '@eslint/js';
+import globals from 'globals';
+import prettier from 'eslint-config-prettier';
 
-// ESlint configuration for a project using JavaScript (ES6+), Jest, and Prettier
 export default [
   {
-    files: ["**/*.js"],
+    files: ['**/*.js'],
     languageOptions: {
-      ecmaVersion: "latest",
-      sourceType: "module",
+      ecmaVersion: 'latest',
+      sourceType: 'module',
       globals: {
         ...globals.browser,
-        ...globals.node,
-      },
+        ...globals.node
+      }
     },
     rules: {
       ...js.configs.recommended.rules,
-      "no-unused-vars": "warn",
-      "no-console": "warn",
-    },
+      'no-unused-vars': 'warn',
+      'no-console': 'warn',
+      'no-mixed-spaces-and-tabs': 'error',
+      'no-trailing-spaces': 'error'
+    }
   },
-  prettier,
+  prettier
 ];

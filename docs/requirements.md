@@ -1,8 +1,8 @@
 ---
-title: "Requisitos — Sistema de Indicação (MVP)"
-owner: "product-engineering"
-status: "draft"
-last_review: "2025-10-03"
+title: 'Requisitos — Sistema de Indicação (MVP)'
+owner: 'product-engineering'
+status: 'draft'
+last_review: '2025-10-03'
 ---
 
 ## 1. Escopo

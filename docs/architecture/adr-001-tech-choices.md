@@ -1,8 +1,8 @@
 ---
-title: "ADR-0001 — Escolhas Técnicas"
-owner: "tech-lead"
-status: "draft"
-last_review: "2025-10-03"
+title: 'ADR-0001 — Escolhas Técnicas'
+owner: 'tech-lead'
+status: 'draft'
+last_review: '2025-10-03'
 ---
 
 ## Decisão

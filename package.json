@@ -4,7 +4,7 @@
   "description": "Frontend para o sistema de indicação de processo seletivo VORTEX",
   "type": "module",
   "scripts": {
-    "lint": "eslint . --fix",
+    "lint": "eslint . --config eslint.config.js --fix",
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",

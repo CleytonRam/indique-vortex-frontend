@@ -1,8 +1,8 @@
 ---
-title: "Design Thinking — 1-pager"
-owner: "product-engineering"
-status: "draft"
-last_review: "2025-10-02"
+title: 'Design Thinking — 1-pager'
+owner: 'product-engineering'
+status: 'draft'
+last_review: '2025-10-02'
 ---
 
 ## Nota

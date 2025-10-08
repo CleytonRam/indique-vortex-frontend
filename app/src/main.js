@@ -11,7 +11,6 @@ const API_BASE_URL = 'https://localhost:7203/api';
 
 async function loadProfileWithUpdatedData() {
   try {
-    console.log('Tentando buscar dados atualizados do backend...');
     const userData = await apiService.getProfile();
 
     if (localStorage.getItem('token')) {

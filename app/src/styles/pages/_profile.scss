@@ -15,9 +15,10 @@
 
     .col-left {
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
-      flex-direction: column;
+      gap: 30px;
       flex: 1;
 
       .tier-card.points-only {
@@ -33,6 +34,7 @@
         transition:
           transform 0.15s ease,
           box-shadow 0.15s ease;
+        width: -webkit-fill-available;
 
         &:hover {
           transform: translateY(-1px);
@@ -50,13 +52,6 @@
         display: inline-flex;
         align-items: center;
         gap: 8px;
-        font:
-          600 12px/1.2 Inter,
-          system-ui,
-          -apple-system,
-          'Segoe UI',
-          Roboto,
-          sans-serif;
         letter-spacing: 0.06em;
         text-transform: uppercase;
         color: rgba(255, 255, 255, 0.85);
@@ -109,14 +104,18 @@
         color: #fff;
         width: 100%;
         font-size: var(--text-3xl);
+
         .avatar {
+          border-radius: 50%;
           width: 50px;
+          height: 50px;
+          object-fit: cover;
         }
 
         .welcome-highlight {
-          font-weight: var(--fw-semibold);
+          font-weight: var(--font-semibold);
           display: inline;
-          background: linear-gradient(121deg, #7e46f0 28.54%, #3a206f 68.18%);
+          background: var(--secondary-color);
           -webkit-background-clip: text;
           background-clip: text;
           -webkit-text-fill-color: transparent;
@@ -134,14 +133,6 @@
       .profile-side-content {
         .profile-title,
         .text-highlight {
-          font-family:
-            'Montserrat',
-            Inter,
-            system-ui,
-            -apple-system,
-            'Segoe UI',
-            Roboto,
-            sans-serif;
           font-size: clamp(32px, 5vw, 52px);
           line-height: 1.05;
           letter-spacing: 0;
@@ -177,47 +168,8 @@
           margin-top: 18px;
           align-self: flex-start;
         }
-        .btn-logout {
-          display: inline-flex;
-          margin-top: 18px;
-          align-items: center;
-          justify-content: center;
-          gap: 8px;
-
-          padding: 9px 16px;
-          border-radius: 999px;
-          border: 1px solid transparent;
-
-          background:
-            linear-gradient(180deg, rgba(255, 255, 255, 0.06), rgba(255, 255, 255, 0.03)) padding-box,
-            linear-gradient(121deg, #7e46f0, #3a206f) border-box;
-
-          color: #ffffff;
-          font:
-            600 14px/1 Inter,
-            system-ui,
-            -apple-system,
-            'Segoe UI',
-            Roboto,
-            sans-serif;
-
-          box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
-          backdrop-filter: blur(6px);
-          -webkit-backdrop-filter: blur(6px);
-
-          cursor: pointer;
-          transition:
-            transform 0.15s ease,
-            box-shadow 0.15s ease,
-            filter 0.15s ease;
-        }
-        .btn-logout:hover {
-          filter: brightness(1.08);
-        }
-        .btn-logout:active {
-          transform: translateY(1px);
-        }
       }
+
       .profile-wrapper {
         display: flex;
         flex-direction: column;

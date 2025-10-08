@@ -1,8 +1,8 @@
 ---
-title: "Guia do Projeto (Índice)"
-owner: "docs-owners"
-status: "active"
-last_review: "2025-10-02"
+title: 'Guia do Projeto (Índice)'
+owner: 'docs-owners'
+status: 'active'
+last_review: '2025-10-02'
 tags: [overview, onboarding, mvp, spa]
 ---
 
