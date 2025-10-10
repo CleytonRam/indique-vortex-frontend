@@ -128,6 +128,8 @@ async function handleRegister(form) {
       password: formData.get('password')
     };
 
+    const remember = formData.get('remember');
+
     const currentHash = window.location.hash;
     let refCode = null;
 
@@ -137,31 +139,19 @@ async function handleRegister(form) {
       refCode = urlParams.get('ref');
     }
 
-    console.log('RefCode capturado:', refCode);
+    const result = await apiService.register(userData, refCode);
 
-    let url = `${API_BASE_URL}/auth/register`;
-    if (refCode) {
-      url += `?refCode=${refCode}`;
-    }
+    if (remember) {
+      localStorage.setItem('token', result.token);
+      if (result.user) {
+        localStorage.setItem('user', JSON.stringify(result.user));
+      }
+    } else {
+      sessionStorage.setItem('token', result.token);
 
-    const response = await fetch(url, {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(userData)
-    });
-
-    if (!response.ok) {
-      const error = await response.json();
-      throw new Error(error.message || 'Erro no registro');
-    }
-
-    const result = await response.json();
-
-    sessionStorage.setItem('token', result.token);
-    if (result.user) {
-      sessionStorage.setItem('user', JSON.stringify(result.user));
+      if (result.user) {
+        sessionStorage.setItem('user', JSON.stringify(result.user));
+      }
     }
 
     window.location.hash = '#/profile';

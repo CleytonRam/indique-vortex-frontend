@@ -44,7 +44,22 @@ export const apiService = {
     }
 
     const userData = await response.json();
-    console.log('Dados do perfil recebidos:', userData);
     return userData;
+  },
+
+  async register(userData, refCode) {
+    const url = `${API_BASE_URL}/auth/register${refCode ? `?ref=${encodeURIComponent(refCode)}` : ''}`;
+
+    const response = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(userData)
+    });
+
+    if (!response.ok) {
+      const error = await response.json().catch(() => ({}));
+      throw new Error(error.message || 'Erro no registro');
+    }
+    return response.json();
   }
 };
